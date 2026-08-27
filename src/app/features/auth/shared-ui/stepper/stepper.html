@@ -1,0 +1,17 @@
+<div class="custom-stepper">
+  <ng-container *ngFor="let step of stepsArray; let isLast = last; let i = index">
+    <!-- The Diamond -->
+    <div class="custom-stepper__node" 
+         [class.is-completed]="i < activeIndex()"
+         [class.is-active]="i === activeIndex()"
+         [class.is-pending]="i > activeIndex()">
+      <div class="custom-stepper__diamond"></div>
+    </div>
+    
+    <!-- The Line connecting to the next node -->
+    <div *ngIf="!isLast" class="custom-stepper__line" 
+         [class.is-solid]="i < activeIndex()"
+         [class.is-dotted]="i >= activeIndex()">
+    </div>
+  </ng-container>
+</div>

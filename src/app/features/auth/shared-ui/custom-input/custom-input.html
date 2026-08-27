@@ -1,0 +1,34 @@
+<div class="custom-input__container" [ngClass]="{'custom-input--error': hasError()}">
+  <label class="custom-input__label" *ngIf="label()">
+    {{ label() }}<span *ngIf="isRequired()" class="custom-input__required">*</span>
+  </label>
+  
+  <ng-container *ngIf="type() === 'text'; else passwordTpl">
+    <input 
+      pInputText 
+      [type]="type()" 
+      [placeholder]="placeholder()" 
+      [ngModel]="value"
+      (ngModelChange)="onModelChange($event)"
+      (blur)="onTouched()"
+      [disabled]="isDisabled"
+      class="custom-input__field"
+    />
+  </ng-container>
+
+  <ng-template #passwordTpl>
+    <p-password 
+      [ngModel]="value" 
+      (ngModelChange)="onModelChange($event)"
+      (onBlur)="onTouched()"
+      [disabled]="isDisabled"
+      [toggleMask]="true" 
+      [feedback]="false"
+      [placeholder]="placeholder()"
+      styleClass="custom-input__password"
+      inputStyleClass="custom-input__field">
+    </p-password>
+  </ng-template>
+
+  <small class="custom-input__error-msg" *ngIf="hasError() && errorMessage()">{{ errorMessage() }}</small>
+</div>

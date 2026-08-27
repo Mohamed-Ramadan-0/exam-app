@@ -1,0 +1,24 @@
+<div class="verify-otp-page">
+  <div class="verify-otp-page__header">
+    <h2>Verify Email</h2>
+    <p>Please enter the 6-digit code sent to your email.</p>
+  </div>
+
+  <div class="verify-otp-page__content">
+    <div class="verify-otp-page__input" dir="ltr">
+      <p-inputotp [(ngModel)]="otp" [length]="6" styleClass="custom-otp"></p-inputotp>
+    </div>
+
+    <div class="verify-otp-page__actions">
+      <app-primary-button
+        label="Verify Account"
+        [disabled]="otp().length !== 6 || isLoading()"
+        (onClick)="onSubmit()">
+      </app-primary-button>
+    </div>
+  </div>
+
+  <div class="verify-otp-page__footer">
+    <p>Didn't receive the code? <a href="javascript:void(0)">Resend</a></p>
+  </div>
+</div>

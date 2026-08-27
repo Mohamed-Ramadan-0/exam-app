@@ -1,0 +1,67 @@
+@import '../../../../../styles/variables';
+
+.custom-stepper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  &__node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    position: relative;
+  }
+
+  &__diamond {
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    transition: all 0.3s;
+  }
+
+  &__node.is-completed &__diamond {
+    background-color: $primary-color;
+  }
+
+  &__node.is-active {
+    &::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background-color: $primary-light;
+      transform: rotate(45deg);
+      z-index: 0;
+    }
+    .custom-stepper__diamond {
+      background-color: $primary-color;
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  &__node.is-pending &__diamond {
+    border: 1.5px solid $primary-border;
+    background-color: transparent;
+  }
+
+  &__line {
+    flex: 1;
+    height: 2px;
+    min-width: 30px;
+    margin: 0 4px;
+    
+    &.is-solid {
+      background-color: $primary-color;
+    }
+    
+    &.is-dotted {
+      background-image: linear-gradient(to right, $primary-border 40%, transparent 40%);
+      background-position: center;
+      background-size: 8px 1px;
+      background-repeat: repeat-x;
+    }
+  }
+}

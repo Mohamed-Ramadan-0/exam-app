@@ -1,0 +1,163 @@
+@import '../../../../../styles/variables';
+@import '../../../../../styles/mixins';
+
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+
+  @include mobile {
+    flex-direction: column;
+  }
+
+  @include tablet {
+    flex-direction: column;
+  }
+
+  &__branding {
+    flex: 1;
+    max-width: 720px;
+    background-color: #f8fbff;
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(183, 216, 255, 0.7) 0%, transparent 40%),
+      radial-gradient(circle at 10% 90%, rgba(183, 216, 255, 0.7) 0%, transparent 40%);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 116px 0;
+    gap: 10px;
+
+    // Hide on mobile and tablet
+    @include mobile {
+      display: none;
+    }
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__branding-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 458px;
+    // max-width: 100%; removed to enforce 458px if available
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px; // Spacing before Details wrapper
+
+    .auth-layout__logo-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+    }
+
+    span {
+      font-family: $font-mono;
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 26px;
+      color: #155DFC;
+    }
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    width: 100%;
+  }
+
+  &__title {
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 36px;
+    color: #1F2937;
+    margin: 0; // Handled by __details gap
+  }
+
+  &__features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+    width: 100%;
+
+    li {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 20px;
+      width: 100%;
+    }
+  }
+
+  &__feature-icon {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px; // Assuming it was slightly rounded from previous
+    background-color: transparent;
+    flex-shrink: 0;
+  }
+
+  &__feature-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+
+    h4 {
+      margin: 0;
+      font-family: $font-mono;
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 26px;
+      color: #155DFC;
+    }
+
+    p {
+      margin: 0;
+      font-family: $font-mono;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 21px;
+      color: #374151;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: #ffffff;
+  }
+
+  &__form-container {
+    width: 100%;
+    max-width: 420px;
+  }
+}

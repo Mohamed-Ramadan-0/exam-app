@@ -1,0 +1,9 @@
+<p-button 
+  [label]="label()" 
+  [disabled]="disabled()" 
+  [icon]="icon() || ''"
+  [iconPos]="iconPos()"
+  [ngClass]="'primary-button--' + variant()"
+  styleClass="primary-button"
+  (onClick)="handleClick()">
+</p-button>

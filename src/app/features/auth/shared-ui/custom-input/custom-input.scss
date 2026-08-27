@@ -1,0 +1,114 @@
+@import '../../../../../styles/variables';
+
+.custom-input {
+  &__container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+  }
+
+  &__label {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-main-color;
+  }
+
+  &__required {
+    color: $error-color;
+  }
+
+
+
+  &__field {
+    width: 100%;
+    border: 1px solid $border-color;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+    }
+  }
+
+  &__password {
+    width: 100%;
+    display: flex;
+
+    ::ng-deep .p-password {
+      width: 100%;
+      display: flex;
+    }
+
+    ::ng-deep .p-password-input {
+      width: 100%;
+      font-family: inherit;
+      padding: 0.75rem; // Force same padding as normal input
+      box-sizing: border-box;
+    }
+  }
+
+  &--error {
+    .custom-input__field {
+      border-color: $error-color;
+    }
+
+    ::ng-deep .p-password-input {
+      border-color: $error-color !important;
+    }
+  }
+
+  &__error-msg {
+    color: $error-color;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+  }
+}
+
+/* --- الحل النووي لإجبار حقل الباسورد على التمدد --- */
+:host {
+  display: block;
+  width: 100%;
+}
+
+.custom-input__container {
+  width: 100%;
+
+  /* 1. إجبار التاج الأساسي لـ Angular */
+  ::ng-deep p-password {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* 2. إجبار الحاوية الداخلية لـ PrimeNG */
+  ::ng-deep .custom-input__password,
+  ::ng-deep .p-password {
+    display: flex !important;
+    width: 100% !important;
+  }
+
+  /* 3. إجبار حقل الإدخال (الـ Input) نفسه على نفس العرض والارتفاع */
+  ::ng-deep .custom-input__field,
+  ::ng-deep .p-password-input {
+    width: 100% !important;
+    height: 48px !important;
+    /* 👈 أضفنا ارتفاع ثابت للطرفين */
+    box-sizing: border-box !important;
+  }
+
+  /* 4. الحفاظ على مسافة العين للباسورد فقط */
+  ::ng-deep .p-password-input {
+    padding-right: 2.5rem !important;
+  }
+}
+
+::ng-deep .p-inputtext {
+  border-radius: 0px !important;
+}
+
+::ng-deep .p-button {
+  border-radius: 0px !important;
+}

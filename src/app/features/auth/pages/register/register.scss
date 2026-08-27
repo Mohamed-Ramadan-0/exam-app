@@ -1,0 +1,152 @@
+@import '../../../../../styles/variables';
+
+.register-page {
+  width: 100%;
+  
+  &__header {
+    margin-bottom: 2rem;
+    
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: $text-main-color;
+    }
+    
+    p {
+      color: $text-secondary-color;
+    }
+  }
+
+  &__subtitle {
+    color: $primary-color;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  &__desc {
+    color: $text-secondary-color;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    
+    strong {
+      color: $text-main-color;
+    }
+    
+    a {
+      color: $primary-color;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .phone-input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    
+    label {
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $text-main-color;
+    }
+  }
+
+  .phone-input-wrapper {
+    display: flex;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    background: #ffffff;
+    
+    &:focus-within {
+      border-color: $primary-color;
+    }
+    
+    .phone-flag {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-right: 1px solid $border-color;
+      font-size: 0.875rem;
+      color: $text-main-color;
+      background: #f9fafb;
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+    
+    input {
+      flex: 1;
+      border: none;
+      padding: 0.75rem 1rem;
+      outline: none;
+      background: transparent;
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+  }
+
+  .otp-inputs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .otp-input {
+    width: 40px;
+    height: 48px;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-family: $font-mono;
+    color: $text-main-color;
+    background: #ffffff;
+    
+    &:focus, &.active {
+      border-color: $primary-color;
+      outline: none;
+    }
+  }
+
+  &__resend {
+    color: $text-secondary-color;
+    font-size: 0.875rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .mt-4 {
+    margin-top: 1.5rem;
+  }
+
+  &__footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: $text-secondary-color;
+
+    a {
+      color: $primary-color;
+      text-decoration: none;
+      font-weight: 600;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

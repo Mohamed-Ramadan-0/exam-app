@@ -1,0 +1,142 @@
+<div class="register-page">
+  <!-- Stepper only shown from Step 1 onwards -->
+  <app-stepper *ngIf="currentStep() > 0" [stepsCount]="4" [(activeIndex)]="currentStep"></app-stepper>
+
+  <div class="register-page__header" *ngIf="currentStep() === 0">
+    <h2>Create Account</h2>
+  </div>
+
+  <div class="register-page__header" *ngIf="currentStep() === 1">
+    <h2>Create Account</h2>
+    <h3 class="register-page__subtitle">Verify OTP</h3>
+    <p class="register-page__desc">
+      Please enter the 6-digits code we have sent to:<br>
+      <strong>{{ registerForm.value.email || 'user@example.com' }}</strong>. <a href="javascript:void(0)" (click)="currentStep.set(0)">Edit</a>
+    </p>
+  </div>
+
+  <div class="register-page__header" *ngIf="currentStep() === 2">
+    <h2>Create Account</h2>
+    <h3 class="register-page__subtitle">Tell us more about you</h3>
+  </div>
+
+  <div class="register-page__header" *ngIf="currentStep() === 3">
+    <h2>Create Account</h2>
+    <h3 class="register-page__subtitle">Create a strong password</h3>
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-page__form">
+    
+    <!-- Step 0: Email -->
+    <div *ngIf="currentStep() === 0">
+      <app-custom-input
+        label="Email"
+        placeholder="user@example.com"
+        [hasError]="hasError('email')"
+        errorMessage="Valid email is required"
+        formControlName="email">
+      </app-custom-input>
+      
+      <div class="register-page__actions mt-4">
+        <app-primary-button label="Next >" variant="outlined" (onClick)="nextStep()"></app-primary-button>
+      </div>
+      
+      <div class="register-page__footer">
+        <p>Already have an account? <a routerLink="/auth/login">Login</a></p>
+      </div>
+    </div>
+
+    <!-- Step 1: Verify OTP -->
+    <div *ngIf="currentStep() === 1">
+      <div class="otp-inputs">
+        <input type="text" maxlength="1" class="otp-input" value="1">
+        <input type="text" maxlength="1" class="otp-input" value="2">
+        <input type="text" maxlength="1" class="otp-input" value="3">
+        <input type="text" maxlength="1" class="otp-input" value="4">
+        <input type="text" maxlength="1" class="otp-input active" value="5">
+        <input type="text" maxlength="1" class="otp-input">
+      </div>
+      
+      <p class="register-page__resend">You can request another code in: 60s</p>
+      
+      <div class="register-page__actions mt-4">
+        <app-primary-button label="Verify Code" variant="outlined" (onClick)="nextStep()"></app-primary-button>
+      </div>
+    </div>
+
+    <!-- Step 2: User Info -->
+    <div *ngIf="currentStep() === 2">
+      <div class="form-row">
+        <app-custom-input
+          label="First name"
+          placeholder="Ahmed"
+          [isRequired]="true"
+          [hasError]="hasError('firstName')"
+          formControlName="firstName">
+        </app-custom-input>
+
+        <app-custom-input
+          label="Last name"
+          placeholder="Abdullah"
+          [isRequired]="true"
+          [hasError]="hasError('lastName')"
+          formControlName="lastName">
+        </app-custom-input>
+      </div>
+
+      <app-custom-input
+        label="Username"
+        placeholder="user123"
+        [isRequired]="true"
+        [hasError]="hasError('username')"
+        formControlName="username">
+      </app-custom-input>
+      
+      <div class="phone-input-group">
+        <label>Phone</label>
+        <div class="phone-input-wrapper">
+          <div class="phone-flag">
+            <span>🇪🇬 EG(+20)</span>
+            <i class="pi pi-chevron-down"></i>
+          </div>
+          <input type="text" placeholder="1012345678" formControlName="phone">
+        </div>
+      </div>
+      
+      <div class="register-page__actions mt-4">
+        <app-primary-button label="Next >" variant="outlined" (onClick)="nextStep()"></app-primary-button>
+      </div>
+    </div>
+
+    <!-- Step 3: Password -->
+    <div *ngIf="currentStep() === 3">
+      <app-custom-input
+        type="password"
+        label="Password"
+        placeholder="********"
+        [isRequired]="true"
+        [hasError]="hasError('password')"
+        formControlName="password">
+      </app-custom-input>
+      
+      <app-custom-input
+        type="password"
+        label="Confirm Password"
+        placeholder="********"
+        [isRequired]="true"
+        [hasError]="hasError('confirmPassword')"
+        formControlName="confirmPassword">
+      </app-custom-input>
+      
+      <div class="register-page__actions mt-4">
+        <app-primary-button 
+          label="Create Account" 
+          variant="solid"
+          [disabled]="isLoading()"
+          (onClick)="onSubmit()">
+        </app-primary-button>
+      </div>
+    </div>
+    
+  </form>
+</div>

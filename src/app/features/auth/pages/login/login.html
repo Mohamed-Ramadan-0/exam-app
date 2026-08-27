@@ -1,0 +1,43 @@
+<div class="login-page">
+  <div class="login-page__header">
+    <h2>Login</h2>
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-page__form">
+    <app-custom-input
+      label="Username"
+      placeholder="user123"
+      [hasError]="hasError('username')"
+      errorMessage="Your username is required"
+      formControlName="username">
+    </app-custom-input>
+
+    <app-custom-input
+      type="password"
+      label="Password"
+      placeholder="********"
+      [hasError]="hasError('password')"
+      errorMessage="Your password is required"
+      formControlName="password">
+    </app-custom-input>
+
+    <div class="login-page__actions">
+      <a routerLink="/auth/forgot-password" class="login-page__forgot-link">Forgot your password?</a>
+    </div>
+    
+    <div *ngIf="showGlobalError()" class="login-page__global-error">
+      <i class="pi pi-times-circle"></i>
+      <span>Something went wrong</span>
+    </div>
+
+    <app-primary-button
+      label="Login"
+      [disabled]="isLoading()"
+      (onClick)="onSubmit()">
+    </app-primary-button>
+  </form>
+
+  <div class="login-page__footer">
+    <p>Don't have an account? <a routerLink="/auth/register">Create yours</a></p>
+  </div>
+</div>
